@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DB Academy - Aprende Bases de Datos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f1f5f9;
+            --accent: #22d3ee;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .stat-card {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .stat-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: #94a3b8;
+        }
+
+        /* Sección principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* Tabs de navegación */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab:hover, .tab.active {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+        }
+
+        /* Contenido de tabs */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Grid de contenido */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Tarjetas de video */
+        .video-card {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-thumbnail i {
+            font-size: 4rem;
+            color: white;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+
+        .video-card:hover .video-thumbnail i {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-info h3 {
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .video-info p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .difficulty {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .difficulty.easy {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .difficulty.medium {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .difficulty.hard {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        /* Tarjetas de material */
+        .material-card {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .material-card:hover {
+            transform: translateX(10px);
+            border-color: var(--primary);
+            background: rgba(30, 41, 59, 0.7);
+        }
+
+        .material-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .material-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .material-info p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Ruta de aprendizaje */
+        .learning-path {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .path-item {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            margin-left: 40px;
+        }
+
+        .path-item::before {
+            content: '';
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid var(--darker);
+        }
+
+        .path-item::after {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: calc(50% + 20px);
+            width: 2px;
+            height: calc(100% + 2rem);
+            background: rgba(99, 102, 241, 0.3);
+        }
+
+        .path-item:last-child::after {
+            display: none;
+        }
+
+        .path-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* Ejercicios */
+        .exercise-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .exercise-card:hover {
+            border-color: var(--primary);
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-type {
+            background: rgba(99, 102, 241, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .exercise-points {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-database"></i> DB Academy
+            </div>
+            <ul class="nav-links">
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#videos">Videos</a></li>
+                <li><a href="#materiales">Materiales</a></li>
+                <li><a href="#practica">Práctica</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>🚀 Domina las Bases de Datos</h1>
+        <p>Aprende SQL, MySQL, PostgreSQL y diseño de bases de datos con contenido de calidad</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="scrollToSection('cursos')">
+                <i class="fas fa-play"></i> Comenzar Ahora
+            </button>
+            <button class="btn btn-outline">
+                <i class="fas fa-book"></i> Ver Ruta de Aprendizaje
+            </button>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stat-card">
+            <i class="fas fa-video"></i>
+            <h3>150+</h3>
+            <p>Videos Tutoriales</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-file-pdf"></i>
+            <h3>80+</h3>
+            <p>PDFs y Guías</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-code"></i>
+            <h3>300+</h3>
+            <p>Ejercicios Prácticos</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <h3>10K+</h3>
+            <p>Estudiantes Activos</p>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <div class="container" id="cursos">
+        <h2 class="section-title">📚 Explora el Contenido</h2>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('videos')">
+                <i class="fas fa-video"></i> Videos
+            </div>
+            <div class="tab" onclick="switchTab('materiales')">
+                <i class="fas fa-book"></i> Materiales
+            </div>
+            <div class="tab" onclick="switchTab('ruta')">
+                <i class="fas fa-route"></i> Ruta de Aprendizaje
+            </div>
+            <div class="tab" onclick="switchTab('ejercicios')">
+                <i class="fas fa-dumbbell"></i> Ejercicios
+            </div>
+        </div>
+
+        <!-- Videos Tab -->
+        <div id="videos" class="tab-content active">
+            <div class="content-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                        <span class="video-duration">15:30</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>Introducción a Bases de Datos</h3>
+                        <p>Aprende los conceptos fundamentales de las bases de datos relacionales</p>
+                        <div class="video-meta">
+                            <span class="difficulty easy">Principiante</span>
+                            <span><i class="fas fa-eye"></i> 12.5K vistas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                        <span class="video-duration">22:45</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>Instalación de MySQL</h3>
+                        <p>Guía completa para instalar y configurar MySQL en tu sistema</p>
+                        <div class="video-meta">
+                            <span class="difficulty easy">Principiante</span>
+                            <span><i class="fas fa-eye"></i> 8.3K vistas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                        <span class="video-duration">28:15</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>Consultas SELECT Avanzadas</h3>
+                        <p>Domina las consultas complejas con JOINs y subconsultas</p>
+                        <div class="video-meta">
+                            <span class="difficulty medium">Intermedio</span>
+                            <span><i class="fas fa-eye"></i> 15.7K vistas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                        <span class="video-duration">35:20</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>Normalización de Bases de Datos</h3>
+                        <p>Aprende las formas normales y cómo diseñar bases de datos eficientes</p>
+                        <div class="video-meta">
+                            <span class="difficulty medium">Intermedio</span>
+                            <span><i class="fas fa-eye"></i> 9.2K vistas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                        <span class="video-duration">42:10</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>Optimización de Consultas</h3>
+                        <p>Técnicas avanzadas para mejorar el rendimiento de tus queries</p>
+                        <div class="video-meta">
+                            <span class="difficulty hard">Avanzado</span>
+                            <span><i class="fas fa-eye"></i> 6.8K vistas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                        <span class="video-duration">50:30</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>Proyecto Real: Sistema de Gestión</h3>
+                        <p>Construye un sistema completo de gestión desde cero</p>
+                        <div class="video-meta">
+                            <span class="difficulty hard">Avanzado</span>
+                            <span><i class="fas fa-eye"></i> 11.4K vistas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Materiales Tab -->
+        <div id="materiales" class="tab-content">
+            <div class="content-grid">
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="material-info">
+                        <h3>Manual Completo de SQL</h3>
+                        <p>Guía de 250 páginas con todos los comandos y ejemplos • PDF</p>
+                    </div>
+                </div>
+
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="material-info">
+                        <h3>Guía de Normalización</h3>
+                        <p>Aprende todas las formas normales con casos prácticos • PDF</p>
+                    </div>
+                </div>
+
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="material-info">
+                        <h3>Scripts SQL de Ejemplo</h3>
+                        <p>100+ scripts listos para usar en tus proyectos • SQL</p>
+                    </div>
+                </div>
+
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-chalkboard"></i>
+                    </div>
+                    <div class="material-info">
+                        <h3>Presentaciones de Clase</h3>
+                        <p>Diapositivas profesionales de todos los temas • PPT</p>
+                    </div>
+                </div>
+
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="material-info">
+                        <h3>Diagramas ER Completos</h3>
+                        <p>50 ejemplos de modelado de bases de datos reales • PDF</p>
+                    </div>
+                </div>
+
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="material-info">
+                        <h3>Proyecto Final Completo</h3>
+                        <p>Sistema completo con código fuente comentado • ZIP</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ruta Tab -->
+        <div id="ruta" class="tab-content">
+            <div class="learning-path">
+                <div class="path-item">
+                    <h3><i class="fas fa-star"></i> Nivel 1: Fundamentos</h3>
+                    <p>Aprende los conceptos básicos de bases de datos, qué son, para qué sirven y los diferentes tipos que existen.</p>
+                    <ul>
+                        <li>✓ Introducción a BD</li>
+                        <li>✓ Tipos de bases de datos</li>
+                        <li>✓ Instalación de herramientas</li>
+                    </ul>
+                </div>
+
+                <div class="path-item">
+                    <h3><i class="fas fa-database"></i> Nivel 2: Modelo Relacional</h3>
+                    <p>Domina el diseño de tablas, relaciones, claves primarias y foráneas.</p>
+                    <ul>
+                        <li>✓ Tablas y relaciones</li>
+                        <li>✓ Diagramas ER</li>
+                        <li>✓ Integridad referencial</li>
+                    </ul>
+                </div>
+
+                <div class="path-item">
+                    <h3><i class="fas fa-code"></i> Nivel 3: SQL Básico</h3>
+                    <p>Aprende los comandos fundamentales de SQL para manipular datos.</p>
+                    <ul>
+                        <li>✓ SELECT, INSERT, UPDATE, DELETE</li>
+                        <li>✓ WHERE y filtros</li>
+                        <li>✓ ORDER BY y GROUP BY</li>
+                    </ul>
+                </div>
+
+                <div class="path-item">
+                    <h3><i class="fas fa-chart-line"></i> Nivel 4: SQL Avanzado</h3>
+                    <p>Domina consultas complejas y optimización de queries.</p>
+                    <ul>
+                        <li>✓ JOINs avanzados</li>
+                        <li>✓ Subconsultas</li>
+                        <li>✓ Vistas e índices</li>
+                    </ul>
+                </div>
+
+                <div class="path-item">
+                    <h3><i class="fas fa-trophy"></i> Nivel 5: Proyectos Reales</h3>
+                    <p>Aplica todo lo aprendido en proyectos del mundo real.</p>
+                    <ul>
+                        <li>✓ Sistema de ventas</li>
+                        <li>✓ Gestión de inventario</li>
+                        <li>✓ Red social básica</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ejercicios Tab -->
+        <div id="ejercicios" class="tab-content">
+            <div class="content-grid">
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-type">SQL Básico</span>
+                        <span class="exercise-points"><i class="fas fa-star"></i> 10 pts</span>
+                    </div>
+                    <h3>Consultas SELECT Simples</h3>
+                    <p>Practica consultas básicas con filtros WHERE y ordenamiento</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-play"></i> Iniciar Ejercicio
+                    </button>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-type">SQL Intermedio</span>
+                        <span class="exercise-points"><i class="fas fa-star"></i> 25 pts</span>
+                    </div>
+                    <h3>JOINs y Relaciones</h3>
+                    <p>Combina tablas usando INNER JOIN, LEFT JOIN y RIGHT JOIN</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-play"></i> Iniciar Ejercicio
+                    </button>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-type">Diseño</span>
+                        <span class="exercise-points"><i class="fas fa-star"></i> 30 pts</span>
+                    </div>
+                    <h3>Normalización de Tablas</h3>
+                    <p>Identifica problemas y normaliza hasta la 3FN</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-play"></i> Iniciar Ejercicio
+                    </button>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-type">SQL Avanzado</span>
+                        <span class="exercise-points"><i class="fas fa-star"></i> 40 pts</span>
+                    </div>
+                    <h3>Subconsultas Complejas</h3>
+                    <p>Resuelve problemas con subconsultas correlacionadas</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-play"></i> Iniciar Ejercicio
+                    </button>
+                </div>
+
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <span class="exercise-type">Optimización</span>
+                        <span class="exercise-points"><i class="fas fa-star"></i> 50 pts</span>
+                    </div>
+                    <h3>Performance Tuning</h3>
+                    <p>Optimiza queries lentas usando índices y EXPLAIN</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem
+; width: 100%;">
+                        <i class="fas fa-play"></i> Iniciar Ejercicio       
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>DB Academy</h3>
+                <p>Tu camino hacia el dominio de las bases de datos comienza aquí.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#cursos">Cursos</a></li>
+                    <li><a href="#videos">Videos</a></li>
+                    <li><a href="#materiales">Materiales</a></li>
+                    <li><a href="#practica">Práctica</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>   
+    <script>
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html> 
